@@ -158,9 +158,10 @@ function Buy() {
             <h2 className="text-display mt-6 text-5xl md:text-6xl">Claim<br />Your Piece.</h2>
 
             <p className="mt-8 text-sm font-light opacity-70 max-w-md leading-relaxed">
-              Payment is handled securely by PhonePe (UPI, cards, net banking).
-              You will be guided through memory upload after checkout.
+              Reserve your piece now. Our team will reach out to confirm your order
+              and guide you through memory upload.
             </p>
+
           </Reveal>
 
           <Reveal className="lg:col-span-7" delay={1}>
