@@ -46,9 +46,6 @@ export function Navbar() {
         </nav>
 
         <div className="hidden lg:flex items-center gap-6">
-          <Link to={signedIn ? "/account" : "/auth"} className="text-[11px] tracking-[0.28em] uppercase font-medium hover:opacity-60">
-            {signedIn ? "Account" : "Sign In"}
-          </Link>
           <Link
             to="/buy"
             className="btn-tap"
@@ -57,6 +54,7 @@ export function Navbar() {
             Founders Edition
           </Link>
         </div>
+
 
         <button
           aria-label="Menu"
