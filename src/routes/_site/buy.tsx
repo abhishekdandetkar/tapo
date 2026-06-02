@@ -206,7 +206,7 @@ function Buy() {
                   By reserving, you agree to our terms.
                 </div>
                 <button disabled={loading} type="submit" className="btn-tap btn-tap-ghost disabled:opacity-50">
-                  {loading ? "Processing…" : `Pay ₹${PRICE_INR.toLocaleString("en-IN")}`}
+                  {loading ? "Reserving…" : "Reserve Now"}
                 </button>
               </div>
             </form>
