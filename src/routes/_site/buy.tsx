@@ -73,31 +73,18 @@ function Buy() {
     }
     setLoading(true);
     try {
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from("orders")
         .insert({
           ...parsed.data,
           amount_inr: PRICE_INR,
-          payment_provider: "phonepe",
+          payment_provider: "manual",
           payment_status: "pending",
-        })
-        .select("id")
-        .single();
+        });
       if (error) throw error;
-      toast.success("Reservation captured. Redirecting to payment…");
-      // PhonePe scaffold endpoint; until secrets are set it will return a stub URL
-      const res = await fetch("/api/payment/phonepe/initiate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ order_id: data.id, amount_inr: PRICE_INR }),
-      });
-      const payload = await res.json();
-      if (payload?.redirect) {
-        window.location.href = payload.redirect;
-      } else {
-        toast.info("Order reserved. Our team will contact you to complete payment.");
-        navigate({ to: "/" });
-      }
+      toast.success("Reservation captured. Our team will reach out shortly.");
+      setForm({ customer_name: "", customer_email: "", customer_phone: "", shipping_address: "" });
+      navigate({ to: "/" });
     } catch (err) {
       console.error(err);
       toast.error("Something went wrong. Please try again.");
@@ -105,6 +92,7 @@ function Buy() {
       setLoading(false);
     }
   };
+
 
   return (
     <div>
@@ -170,9 +158,10 @@ function Buy() {
             <h2 className="text-display mt-6 text-5xl md:text-6xl">Claim<br />Your Piece.</h2>
 
             <p className="mt-8 text-sm font-light opacity-70 max-w-md leading-relaxed">
-              Payment is handled securely by PhonePe (UPI, cards, net banking).
-              You will be guided through memory upload after checkout.
+              Reserve your piece now. Our team will reach out to confirm your order
+              and guide you through memory upload.
             </p>
+
           </Reveal>
 
           <Reveal className="lg:col-span-7" delay={1}>
@@ -217,7 +206,7 @@ function Buy() {
                   By reserving, you agree to our terms.
                 </div>
                 <button disabled={loading} type="submit" className="btn-tap btn-tap-ghost disabled:opacity-50">
-                  {loading ? "Processing…" : `Pay ₹${PRICE_INR.toLocaleString("en-IN")}`}
+                  {loading ? "Reserving…" : "Reserve Now"}
                 </button>
               </div>
             </form>
