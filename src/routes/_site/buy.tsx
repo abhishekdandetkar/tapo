@@ -73,31 +73,18 @@ function Buy() {
     }
     setLoading(true);
     try {
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from("orders")
         .insert({
           ...parsed.data,
           amount_inr: PRICE_INR,
-          payment_provider: "phonepe",
+          payment_provider: "manual",
           payment_status: "pending",
-        })
-        .select("id")
-        .single();
+        });
       if (error) throw error;
-      toast.success("Reservation captured. Redirecting to payment…");
-      // PhonePe scaffold endpoint; until secrets are set it will return a stub URL
-      const res = await fetch("/api/payment/phonepe/initiate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ order_id: data.id, amount_inr: PRICE_INR }),
-      });
-      const payload = await res.json();
-      if (payload?.redirect) {
-        window.location.href = payload.redirect;
-      } else {
-        toast.info("Order reserved. Our team will contact you to complete payment.");
-        navigate({ to: "/" });
-      }
+      toast.success("Reservation captured. Our team will reach out shortly.");
+      setForm({ customer_name: "", customer_email: "", customer_phone: "", shipping_address: "" });
+      navigate({ to: "/" });
     } catch (err) {
       console.error(err);
       toast.error("Something went wrong. Please try again.");
@@ -105,6 +92,7 @@ function Buy() {
       setLoading(false);
     }
   };
+
 
   return (
     <div>
